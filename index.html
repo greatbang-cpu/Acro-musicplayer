@@ -5,6 +5,8 @@
 <title>Acro Music Player</title>
 <meta name="claude:search" content="A music and video player web page. You upload MP3 audio or video files from your device or drag them in, build a playlist and play them with a spinning vinyl record, a live audio visualizer, seek bar, volume, shuffle and repeat. Switchable color themes (plum, ocean, forest, daylight) and a settings panel.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2a65a'/%3E%3Cstop offset='1' stop-color='%23ec6a95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231b1226'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23120c1a' stroke='url%28%23g%29' stroke-width='2.5'/%3E%3Cpath d='M22 44 L32 19 L42 44' fill='none' stroke='url%28%23g%29' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M26.5 36 H37.5' stroke='url%28%23g%29' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg1:#1b1226; --bg2:#2d1a3d; --bg3:#40203a; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
@@ -70,15 +72,16 @@ label.btn{cursor:pointer}
 .screen video{width:100%;max-height:340px;display:block;cursor:pointer}
 .deck.video .platter{display:none}
 .deck.video .screen{display:block}
-html{height:100%}
+html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;color:var(--text);font-family:"Outfit","Segoe UI",system-ui,sans-serif;
   background:radial-gradient(900px 600px at 15% 0%,var(--bg2),transparent 60%),radial-gradient(800px 600px at 100% 100%,var(--bg3),transparent 55%),var(--bg1);}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--amber);outline-offset:3px}
 .app{max-width:940px;margin:0 auto;padding:18px 14px 28px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{margin:0;font-family:"Fraunces",Georgia,serif;font-size:1.6rem;font-weight:600;letter-spacing:.01em}
-h1 span{color:var(--amber)}
+h1{margin:0;display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-size:1.6rem;font-weight:600;letter-spacing:.01em}
+.logo{width:36px;height:36px;flex:none}
+h1 .ttl span{color:var(--amber)}
 .upload{background:linear-gradient(135deg,var(--amber),var(--rose));color:var(--on);font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;display:inline-block}
 .upload input{position:absolute;opacity:0;width:1px;height:1px}
 .deck{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;backdrop-filter:blur(10px)}
@@ -125,15 +128,31 @@ li .x:hover{background:var(--line);color:var(--text)}
 .empty{width:100%;margin-top:14px;text-align:center;color:var(--muted);line-height:1.5;padding:16px;border:2px dashed var(--line);border-radius:18px;transition:border-color .2s,background .2s}
 .empty:hover,.drag .empty{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
 .empty b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:2px}
-@media(max-width:780px){.app{grid-template-columns:1fr}}
-@media(max-width:480px){.app{padding:12px 10px 20px;gap:12px}h1{font-size:1.25rem}.upload{padding:8px 12px;font-size:.85rem}.gear{width:38px;height:38px}.deck{padding:16px;gap:10px}.controls{gap:6px}.controls button{width:38px;height:38px}.controls .play{width:56px;height:56px}.vol{width:80%}.sw{font-size:.72rem}}
+@media(max-width:780px){.app{grid-template-columns:1fr}.platter{width:min(260px,66vw)}ul{max-height:none}.screen video{max-height:42vh}}
+@media(max-width:480px){
+  .app{padding:10px 10px 20px;gap:12px}
+  h1{font-size:1.1rem;gap:8px}.logo{width:30px;height:30px}
+  header{gap:8px}
+  .upload{padding:10px 14px;font-size:.85rem}
+  .gear{width:42px;height:42px}
+  .deck{padding:16px;gap:12px;border-radius:22px}
+  .controls{gap:4px}.controls button{width:44px;height:44px}.controls .play{width:60px;height:60px}
+  .vol{width:90%}
+  .list{padding:14px;border-radius:22px}
+  li{padding:12px 10px}li .x{width:38px;height:38px}li .cnt{padding:6px 11px}
+  .sw{font-size:.72rem}.row{padding:14px 0}
+  .scrim{place-items:end center;padding:0}
+  .sheet{width:100%;max-height:92vh;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+  input,select{font-size:16px}
+}
+@media(pointer:coarse){input[type=range]{height:8px}input[type=range]::-webkit-slider-thumb{width:24px;height:24px}input[type=range]::-moz-range-thumb{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.vinyl{animation-duration:20s}}
 </style>
 </head>
 <body>
 <main class="app">
   <header>
-    <h1>Acro <span>music player</span></h1>
+    <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--amber)"/><stop offset="1" style="stop-color:var(--rose)"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#1b1226"/><circle cx="32" cy="32" r="23" fill="#120c1a" stroke="url(#lg)" stroke-width="2.5"/><circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-opacity=".14"/><path d="M22 44 L32 19 L42 44" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 36 H37.5" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/></svg><span class="ttl">Acro <span>music player</span></span></h1>
     <div class="actions">
       <label class="upload">Add files<input id="file" type="file" accept="audio/*,video/*,.mp3,.mp4,.m4v,.mkv,.webm,.mov,.avi,.ogv,.m4a,.wav,.ogg,.flac,.aac" multiple></label>
       <label class="upload">Folder<input id="folder" type="file" webkitdirectory multiple></label>
@@ -197,6 +216,11 @@ li .x:hover{background:var(--line);color:var(--text)}
       <label class="btn">Color<input id="bgColor" type="color" value="#1b1226"></label>
       <label class="btn">Image<input id="bgImg" type="file" accept="image/*" hidden></label>
     </div>
+    <h3>Songs folder</h3>
+    <p class="hint" id="sInfo"></p>
+    <h3>Acro.musicfolder</h3>
+    <div class="bgrow"><button class="btn" id="fLink">Link folder</button><button class="btn" id="fUnlink">Unlink</button></div>
+    <p class="hint" id="fInfo"></p>
     <h3>Bluetooth and speakers</h3>
     <div class="bgrow"><button class="btn" id="btPick">Choose device</button><button class="btn" id="btDefault">Use default</button><button class="btn" id="btScan">Scan nearby</button></div>
     <div class="devs" id="btList"></div>
@@ -219,11 +243,13 @@ li .x:hover{background:var(--line);color:var(--text)}
       <button class="btn" id="pcopy">Copy text</button><button class="btn" id="psave">Save PNG</button>
     </div>
     <div class="pframe"><canvas id="pout" width="10" height="10"></canvas><p class="hint" id="phint">Choose a photo to turn it into ASCII art. Your photo stays on your device.</p></div>
+    <p class="hint">Acro Music Player v<span id="ver">1.0.0</span></p>
     <div class="row end"><button class="btn" id="reset">Reset settings</button><button class="upload" id="done">Done</button></div>
   </div>
 </div>
 
 
+<script src="songs/songs.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const audio = $('audio'), ul = $('ul'), empty = $('empty'), vinyl = $('vinyl');
@@ -257,13 +283,14 @@ function render(){
     li.onclick = () => load(i, true);
     li.querySelector('.x').onclick = e => { e.stopPropagation(); remove(i); };
     const c = li.querySelector('.cnt'); c.textContent = '\u00d7' + (t.times || 1);
-    c.onclick = e => { e.stopPropagation(); t.times = TIMES[(TIMES.indexOf(t.times || 1) + 1) % TIMES.length]; dbPut(t); render(); if (i === idx) show(); };
+    c.onclick = e => { e.stopPropagation(); t.times = TIMES[(TIMES.indexOf(t.times || 1) + 1) % TIMES.length]; if (t.ext){ S.ptimes = Object.assign({}, S.ptimes, { [t.key]: t.times }); applySettings(); } else dbPut(t); render(); if (i === idx) show(); };
     ul.appendChild(li);
   });
 }
 
 function remove(i){
-  dbDel(tracks[i].id); URL.revokeObjectURL(tracks[i].url);
+  const rt = tracks[i];
+  if (rt.ext){ S.hidden = S.hidden.concat(rt.key); applySettings(); } else { dbDel(rt.id); URL.revokeObjectURL(rt.url); }
   tracks.splice(i, 1);
   if (i === idx){ audio.pause(); audio.removeAttribute('src'); idx = -1; show(); if (tracks.length) load(Math.min(i, tracks.length - 1), false); }
   else if (i < idx) idx--;
@@ -273,6 +300,7 @@ function remove(i){
 function show(){
   const t = tracks[idx];
   $('deck').classList.toggle('video', !!(t && t.video));
+  if (t && window.MediaMetadata && navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: 'Acro Music Player' });
   $('title').textContent = t ? t.name : 'Nothing playing';
   $('sub').textContent = t ? (t.video ? 'Video ' : 'Track ') + (idx + 1) + ' of ' + tracks.length + ((t.times || 1) > 1 ? ' (play ' + (played + 1) + ' of ' + t.times + ')' : '') : 'Add a song or video to start';
 }
@@ -283,7 +311,7 @@ function load(i, autoplay){
 }
 
 function setupAudio(){
-  if (ctx) return;
+  if (ctx || location.protocol === 'file:') return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   const src = ctx.createMediaElementSource(audio);
   analyser = ctx.createAnalyser(); analyser.fftSize = 128;
@@ -313,6 +341,7 @@ audio.addEventListener('ended', () => {
   if (idx < tracks.length - 1 || shuffle || S.loop) step(1); else audio.pause();
 });
 $('fs').onclick = () => { if (audio.requestFullscreen) audio.requestFullscreen(); };
+try { const ms = navigator.mediaSession; if (ms){ ms.setActionHandler('play', play); ms.setActionHandler('pause', () => audio.pause()); ms.setActionHandler('previoustrack', () => step(-1)); ms.setActionHandler('nexttrack', () => step(1)); } } catch (e) {}
 audio.addEventListener('error', () => { if (idx >= 0) $('sub').textContent = "Your browser can't play this file format"; });
 audio.onclick = () => toggle();
 audio.ondblclick = () => { if (audio.requestFullscreen) audio.requestFullscreen(); };
@@ -345,7 +374,7 @@ function draw(){
   const n = 64, cx = 300, cy = 300, r0 = 222;
   if (analyser && !audio.paused) analyser.getByteFrequencyData(data);
   for (let i = 0; i < n; i++){
-    const v = analyser && !audio.paused ? data[i % data.length] / 255 : 0.04;
+    const v = analyser && !audio.paused ? data[i % data.length] / 255 : (!audio.paused ? .12 + .3 * Math.abs(Math.sin(performance.now() / 260 + i * .7) * Math.sin(i * .37 + performance.now() / 900)) : 0.04);
     const a = i / n * Math.PI * 2 - Math.PI / 2, len = 8 + v * 58;
     g.strokeStyle = i % 2 ? cA : cB; g.lineWidth = 6; g.lineCap = 'round';
     g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
@@ -364,7 +393,7 @@ const dbPut = t => tx('tracks', 'readwrite', s => { const g = s.get(t.id); g.ons
 const dbDel = id => tx('tracks', 'readwrite', s => s.delete(id));
 
 /* Settings */
-const DEF = { theme: 'plum', viz: true, spin: true, saturn: true, once: true, loop: false, bg: 'theme', bgColor: '#1b1226', sink: '', sinkName: '', ani: 0, cycle: false, custom: { bg: '#1b1226', a1: '#f2a65a', a2: '#ec6a95', tx: '#f6eefc' } };
+const DEF = { theme: 'plum', viz: true, spin: true, saturn: true, once: true, loop: false, bg: 'theme', bgColor: '#1b1226', sink: '', sinkName: '', ani: 0, cycle: false, hidden: [], ptimes: {}, custom: { bg: '#1b1226', a1: '#f2a65a', a2: '#ec6a95', tx: '#f6eefc' } };
 const PALS = [
   ['Sunset', '#1b1226', '#f2a65a', '#ec6a95', '#f6eefc'], ['Ocean', '#0b1b2b', '#5ad1e6', '#6a8cff', '#eaf6ff'],
   ['Forest', '#0f1f17', '#b7e36a', '#4fcf9b', '#eefaf0'], ['Cherry', '#230a14', '#ff6b8b', '#ffb3c6', '#fff0f4'],
@@ -425,7 +454,7 @@ async function applyBg(){
     if (bgBlob){ if (bgUrl) URL.revokeObjectURL(bgUrl); bgUrl = URL.createObjectURL(bgBlob); b.background = 'linear-gradient(var(--shade),var(--shade)), url(' + bgUrl + ') center / cover fixed'; } else b.background = '';
   } else b.background = '';
 }
-$('reset').onclick = () => { Object.assign(S, DEF, { custom: { ...DEF.custom } }); applySettings(); applyBg(); applySink(); };
+$('reset').onclick = () => { Object.assign(S, DEF, { custom: { ...DEF.custom }, hidden: S.hidden, ptimes: S.ptimes }); applySettings(); applyBg(); applySink(); };
 
 /* Bluetooth and speakers: pick which output device plays the sound */
 const canSink = 'setSinkId' in HTMLMediaElement.prototype;
@@ -468,34 +497,6 @@ applySettings();
 
 empty.onclick = () => $('file').click();
 
-/* Built-in demo songs, synthesized in the browser (original melodies) */
-function makeSong(name, bpm, root, wave, seed){
-  const sr = 22050, step = 60 / bpm / 2, scale = [0,3,5,7,10,12,15,17], prog = [0,-4,-2,-5];
-  let s = seed; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
-  const phrase = Array.from({length:16}, (_, i) => rnd() < .22 ? null : scale[Math.floor(rnd() * scale.length)]);
-  const steps = 16 * 6, out = new Float32Array(Math.ceil((steps * step + 1.5) * sr));
-  const tone = (f, at, dur, vol, sq) => {
-    const a = Math.floor(at * sr), n = Math.floor(dur * sr);
-    for (let i = 0; i < n && a + i < out.length; i++){
-      const t = i / sr, ph = 2 * Math.PI * f * t;
-      const w = sq ? (Math.sin(ph) > 0 ? .4 : -.4) + .3 * Math.sin(ph) : Math.sin(ph) + .25 * Math.sin(2 * ph);
-      out[a + i] += w * vol * Math.min(1, t * 90) * Math.exp(-t * (sq ? 4 : 2.5));
-    }
-  };
-  for (let i = 0; i < steps; i++){
-    const bar = Math.floor(i / 16) % 4, n = phrase[i % 16], at = i * step;
-    if (n !== null) tone(root * 2 ** ((n + prog[bar]) / 12) * 2, at, step * 2.2, .22, wave === 'square');
-    if (i % 4 === 0) tone(root * 2 ** (prog[bar] / 12) / 2, at, step * 3.5, .35, false);
-    if (i % 8 === 4) tone(70, at, .12, .5, false);
-  }
-  const buf = new ArrayBuffer(44 + out.length * 2), v = new DataView(buf);
-  const w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
-  w(0,'RIFF'); v.setUint32(4, 36 + out.length * 2, true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true);
-  v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
-  w(36,'data'); v.setUint32(40, out.length * 2, true);
-  out.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
-  const blob = new Blob([buf], {type:'audio/wav'}); return { name, blob, url: URL.createObjectURL(blob) };
-}
 /* ASCII Saturn that drifts across the top */
 const sat = $('saturn'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let st = 0;
 function drawSaturn(){
@@ -553,6 +554,89 @@ function tickAni(){
 sat.onclick = () => { S.ani = (S.ani + 1) % ANIS.length; applySettings(); };
 setInterval(tickAni, 90);
 
+/* Pre-installed songs (songs/songs.json) and the linked Acro.musicfolder */
+const MEDIA = /\.(mp3|wav|m4a|ogg|flac|aac|mp4|m4v|webm|mkv|mov|avi|ogv|3gp)$/i, VIDEO = /\.(mp4|m4v|webm|mkv|mov|avi|ogv|3gp)$/i;
+let dirHandle = null;
+const nice = n => {
+  let t = clean(n).replace(/^\d+[-. _]+/, '');
+  if (!/\s/.test(t)) t = t.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  return t;
+};
+/* Finds songs in the songs/ folder: songs.json first, then the folder listing (Live Server and most dev servers) */
+async function listSongs(){
+  const out = new Map();
+  if (Array.isArray(window.ACRO_SONGS)) window.ACRO_SONGS.forEach(s => { if (s && s.file) out.set(s.file, s.title || nice(s.file)); });
+  try {
+    const r = await fetch('songs/songs.json', { cache: 'no-cache' });
+    if (r.ok){ const j = await r.json(); if (Array.isArray(j)) j.forEach(s => { if (s && s.file) out.set(s.file, s.title || nice(s.file)); }); }
+  } catch (e) {}
+  try {
+    const r = await fetch('songs/', { cache: 'no-cache' });
+    if (r.ok && (r.headers.get('content-type') || '').includes('text/html')){
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      doc.querySelectorAll('a').forEach(a => {
+        let n = ''; try { n = decodeURIComponent((a.getAttribute('href') || '').split('?')[0].split('/').pop()); } catch (e) {}
+        if (MEDIA.test(n) && !out.has(n)) out.set(n, nice(n));
+      });
+    }
+  } catch (e) {}
+  return [...out].map(([file, title]) => ({ file, title }));
+}
+async function loadPresets(){
+  const found = await listSongs();
+  $('sInfo').textContent = found.length ? 'Found ' + found.length + ' songs in the songs folder.' : 'No songs found. Make a folder named songs next to index.html, put your songs in it, run python3 scripts/make_songs.py (or open the page with Live Server), then reload.';
+  found.forEach(s => {
+    const key = 'preset|' + s.file;
+    if (S.hidden.includes(key) || tracks.some(t => t.key === key)) return;
+    tracks.push({ key, ext: true, name: s.title, url: 'songs/' + encodeURIComponent(s.file), video: VIDEO.test(s.file), times: S.ptimes[key] || 1 });
+  });
+}
+const folderMsg = m => { $('fInfo').textContent = m; };
+async function scanFolder(h){
+  let n = 0;
+  for await (const [name, e] of h.entries()){
+    if (e.kind !== 'file' || !MEDIA.test(name)) continue;
+    const key = 'folder|' + name;
+    if (S.hidden.includes(key) || tracks.some(t => t.key === key)) continue;
+    const f = await e.getFile();
+    tracks.push({ key, ext: true, name: clean(name), url: URL.createObjectURL(f), video: VIDEO.test(name) || f.type.startsWith('video/'), times: S.ptimes[key] || 1 });
+    n++;
+  }
+  return n;
+}
+async function syncFolder(fromClick){
+  if (!dirHandle) return;
+  try {
+    let p = await dirHandle.queryPermission({ mode: 'read' });
+    if (p !== 'granted'){
+      if (!fromClick){
+        folderMsg('Tap anywhere on the page to reopen ' + dirHandle.name + '.'); toast('Tap anywhere to reopen ' + dirHandle.name);
+        document.addEventListener('click', () => syncFolder(true), { once: true }); return;
+      }
+      p = await dirHandle.requestPermission({ mode: 'read' });
+    }
+    if (p !== 'granted'){ folderMsg('Permission was not given for ' + dirHandle.name + '.'); return; }
+    const n = await scanFolder(dirHandle);
+    folderMsg('Linked: ' + dirHandle.name + ' (' + n + ' new songs added this time). It opens automatically each time.');
+    render(); if (idx < 0 && tracks.length) load(0, false);
+  } catch (e) { folderMsg('Could not open the folder. Link it again.'); }
+}
+$('fLink').onclick = async () => {
+  if (!window.showDirectoryPicker){ folderMsg('This browser cannot remember a folder. Use the Folder button at the top each time, or open Acro in Chrome or Edge on a computer.'); return; }
+  try {
+    const h = await showDirectoryPicker({ id: 'acro-music', mode: 'read' });
+    dirHandle = h; await tx('meta', 'readwrite', s => s.put(h, 'folder'));
+    if (h.name !== 'Acro.musicfolder') toast('Linked ' + h.name + '. Tip: name the folder Acro.musicfolder');
+    await syncFolder(true);
+  } catch (e) { folderMsg('No folder was chosen.'); }
+};
+$('fUnlink').onclick = async () => { await tx('meta', 'readwrite', s => s.delete('folder')); location.reload(); };
+async function initFolder(){
+  if (!window.showDirectoryPicker){ folderMsg('Your browser cannot remember a folder. Use the Folder button at the top.'); return; }
+  dirHandle = (await tx('meta', 'readonly', s => s.get('folder'))) || null;
+  if (dirHandle) syncFolder(false); else folderMsg('Create a folder named Acro.musicfolder, put your music in it, then click Link folder once.');
+}
+
 /* Photo to ASCII */
 let pimg = null, ptext = '';
 function renderAscii(){
@@ -592,8 +676,10 @@ draw(); render(); tickAni();
     tracks.push({ id: r.id, key: r.key, name: r.name, video: r.video, times: r.times || 1, url: URL.createObjectURL(r.blob) });
   }
   S.seeded = true; applySettings(); applyBg(); applySink(); refreshDevices();
+  await loadPresets();
   if (tracks.length) load(0, false);
   render();
+  initFolder();
 })();
 </script>
 </body>
